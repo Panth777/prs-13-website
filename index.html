@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light dark" />
 <meta name="description" content="PRS-13 Fight & Fitness Academy is an MMA & fitness gym in Bathinda offering MMA, Boxing, Kickboxing, Karate, Taekwondo, Wrestling, Yoga & weight loss training for kids & adults. 1 day free class. Call 7888686976." />
 <meta name="keywords" content="MMA gym in Bathinda, fitness gym Bathinda, boxing Bathinda, kickboxing Bathinda, karate Bathinda, taekwondo Bathinda, weight loss Bathinda, PRS-13 Fight and Fitness Academy" />
 <meta name="robots" content="index, follow" />
@@ -109,12 +109,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <style>
-  /* PRS-13 Fight & Fitness Academy — full dark theme.
-     Palette: Obsidian #0F1115, deeper black #0B0D10, Crimson #D91E2A
+  /* PRS-13 Fight & Fitness Academy — dark hero, header and footer with
+     light (white) sections in the middle: Programs, Who it's for, Fees
+     and the photo gallery. Palette: Obsidian #0F1115, Crimson #D91E2A
      for primary buttons and badges, Warm Gold #F5B800 sparingly.
      Type: Barlow Condensed display + Plus Jakarta Sans body.
-     Real gym photos sit behind sections under a heavy dark overlay
-     (medium-to-low occupancy) so text stays readable. */
+     Real gym photos sit behind the dark sections under a heavy dark
+     overlay (medium-to-low occupancy) so text stays readable; the
+     light sections show the photos bright and clearly. */
   :root {
     --ink: #0f1115;
     --ink-deep: #0b0d10;
@@ -202,8 +204,8 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba(11, 13, 16, 0.94) 0%, rgba(11, 13, 16, 0.78) 55%, rgba(11, 13, 16, 0.45) 100%),
-      linear-gradient(0deg, rgba(11, 13, 16, 0.9) 0%, rgba(11, 13, 16, 0) 50%);
+      linear-gradient(90deg, rgba(11, 13, 16, 0.82) 0%, rgba(11, 13, 16, 0.55) 55%, rgba(11, 13, 16, 0.28) 100%),
+      linear-gradient(0deg, rgba(11, 13, 16, 0.78) 0%, rgba(11, 13, 16, 0) 50%);
   }
   .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero-inner { position: relative; z-index: 2; }
@@ -279,6 +281,28 @@
   /* Sections */
   .section { padding: 96px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
   .section-tint { background: var(--ink-alt); }
+
+  /* Light sections — white background, dark text (Programs, Who it's for,
+     Fees and the photo gallery). Gold heading bars on the light sections. */
+  .section-light { background: #fff; color: #171a1f; border-top: 1px solid rgba(15, 17, 21, 0.08); }
+  .section-light h2, .section-light h3 { color: #0f1115; }
+  .section-light h2::before { background: var(--gold); }
+  .section-light .section-intro { color: #4a515a; }
+  .section-light p { color: #3d434c; }
+  .section-light a { color: var(--crimson-dark); }
+  .section-light .card { background: #fff; border: 1px solid #e3e6ea; box-shadow: 0 10px 30px rgba(15, 17, 21, 0.08); }
+  .section-light .card p { color: #3d434c; }
+  .section-light .card h3 { color: #0f1115; }
+  .section-light .card-featured { border-top: 5px solid var(--crimson); background: #fff; }
+  .section-light .card p.tag-red { color: #fff; }
+  .section-light .card p.price { color: #0f1115; }
+  .section-light .faq-item { background: #fff; border: 1px solid #e3e6ea; }
+  .section-light .faq-item summary { color: #0f1115; }
+  .section-light .faq-item summary::after { background: rgba(15, 17, 21, 0.06); color: var(--crimson); }
+  .section-light .faq-item p { color: #3d434c; }
+  .section-light .price { color: #0f1115; }
+  .section-light .gallery-item { border-color: #e3e6ea; box-shadow: 0 10px 30px rgba(15, 17, 21, 0.12); }
+  .section-light .card-link:hover .card, .section-light .card-link:focus .card { border-color: var(--gold); }
   .section-intro { font-size: 1.0625rem; color: var(--muted); }
   .lead { font-size: 1.35rem; font-weight: 700; color: #fff; }
 
@@ -306,6 +330,9 @@
   .card p { max-width: none; color: #d5dae1; }
   .card h3 { color: #fff; }
   .card-featured { border-top: 5px solid var(--crimson); background: var(--glass-strong); }
+
+  /* Program photo tiles — bright real photos on top of each program card */
+  .program-photo { display: block; width: 100%; height: 190px; object-fit: cover; object-position: center 40%; border-radius: 12px; margin-bottom: 18px; }
   .tag { display: inline-block; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
   .tag-red { background: var(--crimson); color: #fff; }
   .price { font-family: "Barlow Condensed", "Oswald", "Arial Narrow", Arial, sans-serif; font-size: 2.5rem; font-weight: 800; color: #fff; line-height: 1; }
@@ -446,8 +473,8 @@
     .hero { background: var(--ink-deep) url("assets/asset-1.jpg") center / cover no-repeat; }
     .hero::after {
       background:
-        linear-gradient(90deg, rgba(11, 13, 16, 0.88) 0%, rgba(11, 13, 16, 0.82) 100%),
-        linear-gradient(0deg, rgba(11, 13, 16, 0.92) 0%, rgba(11, 13, 16, 0.25) 60%);
+        linear-gradient(90deg, rgba(11, 13, 16, 0.78) 0%, rgba(11, 13, 16, 0.62) 100%),
+        linear-gradient(0deg, rgba(11, 13, 16, 0.82) 0%, rgba(11, 13, 16, 0.2) 60%);
     }
     .main-nav { margin-left: 0; }
     .float-actions { display: none; }
@@ -535,48 +562,56 @@
 </section>
 
 <!-- PROGRAMS -->
-<section id="programs" class="section bg-photo bg-training">
+<section id="programs" class="section section-light">
   <div class="wrap">
     <h2>One gym. Every age.</h2>
     <p class="section-intro">Every class is built on the same three things: practical self-defence, sound fighting fundamentals, and fitness with a purpose.</p>
     <div class="cards">
       <article class="card card-featured">
+        <img class="program-photo" src="assets/asset-20.jpg" alt="Woman training with battle ropes in the gym" loading="lazy" />
         <p class="tag tag-red">Most popular</p>
         <h3>Fitness &amp; Weight Loss</h3>
         <p><strong>For:</strong> Adults</p>
         <p>Lose fat and get in shape — with special diet plans and charts, and a trainer for every session.</p>
       </article>
       <article class="card">
+        <img class="program-photo" src="assets/asset-22.jpg" alt="Our fighter wins on the mat — referee raises their hand" loading="lazy" />
         <h3>MMA</h3>
         <p><strong>For:</strong> Kids &amp; adults</p>
         <p>Mixed martial arts training for beginners and fighters, with monthly competitions for students enrolled in the sport.</p>
       </article>
       <article class="card">
+        <img class="program-photo" src="assets/asset-17.jpg" alt="Kids practising striking drills in the gym" loading="lazy" />
         <h3>Boxing</h3>
         <p><strong>For:</strong> Kids &amp; adults</p>
         <p>Boxing with focus and discipline — technique, fitness and monthly competitions.</p>
       </article>
       <article class="card">
+        <img class="program-photo" src="assets/asset-13.jpg" alt="Student kicking a pad held by a coach" loading="lazy" />
         <h3>Kickboxing</h3>
         <p><strong>For:</strong> Kids &amp; adults</p>
         <p>Kicks, punches and footwork, for fitness and for students enrolled in the sport.</p>
       </article>
       <article class="card">
+        <img class="program-photo" src="assets/asset-2.jpg" alt="Kids training across the gym floor" loading="lazy" />
         <h3>Karate</h3>
         <p><strong>For:</strong> Kids &amp; adults</p>
         <p>Forms, technique and discipline, for kids and adults enrolled in the sport.</p>
       </article>
       <article class="card">
+        <img class="program-photo" src="assets/asset-12.jpg" alt="Student practising a high kick in the gym" loading="lazy" />
         <h3>Taekwondo</h3>
         <p><strong>For:</strong> Kids &amp; adults</p>
         <p>Kicks, forms and sparring, for kids and adults enrolled in the sport.</p>
       </article>
       <article class="card">
+        <img class="program-photo" src="assets/asset-6.jpg" alt="Two fighters competing on the mat at a championship" loading="lazy" />
         <h3>Wrestling &amp; More Martial Arts</h3>
         <p><strong>For:</strong> Kids &amp; adults</p>
         <p>Wrestling and other martial arts for students enrolled in those sports.</p>
       </article>
       <article class="card">
+        <img class="program-photo" src="assets/asset-3.jpg" alt="Adults sitting cross-legged, meditating on the mats" loading="lazy" />
         <h3>Yoga</h3>
         <p><strong>For:</strong> All ages</p>
         <p>Yoga, meditation and mindfulness — calm, focus and breathing, alongside the physical training.</p>
@@ -599,8 +634,40 @@
   </div>
 </section>
 
+<!-- GALLERY -->
+<section id="gallery" class="section section-light">
+  <div class="wrap">
+    <h2>Inside the gym</h2>
+    <p class="section-intro">Real photos from our gym — no stock photos.</p>
+    <div class="cards photo-grid">
+      <figure class="gallery-item"><img src="assets/asset-9.jpg" alt="Kids' batch stretching and doing yoga on the mats, with the coach watching" loading="lazy" /><figcaption>Kids&rsquo; batch — stretching and yoga on the mats</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-10.jpg" alt="Student holding a gold medal and certificate at the National Sub-Junior, Junior and Senior Arashi MMA Championship 2023-24" loading="lazy" /><figcaption>Gold medal and certificate — National Arashi MMA Championship 2023–24</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-11.jpg" alt="Student doing a dumbbell bench press in the gym" loading="lazy" /><figcaption>Strength training — dumbbell bench press</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-12.jpg" alt="Student practising a high kick in the gym" loading="lazy" /><figcaption>Kick training</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-13.jpg" alt="Student kicking a pad held by a coach" loading="lazy" /><figcaption>Kick training with pads</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-5.jpg" alt="Girls in red and black team kit with medals at a PRO MMA event" loading="lazy" /><figcaption>Medal winners at a PRO MMA event, jointly organised by PRS-13</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-14.jpg" alt="Young student holding a medal and certificate at the 1st Open National Sub-Junior PRO MMA Championship" loading="lazy" /><figcaption>Young medal winner — 1st Open National Sub-Junior PRO MMA Championship</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-6.jpg" alt="Two fighters competing on the mat at a championship, with officials watching" loading="lazy" /><figcaption>Competition bout — on the mat, officials watching</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-15.jpg" alt="PRO MMA gold, silver and bronze medals on lanyards" loading="lazy" /><figcaption>PRO MMA medals — gold, silver and bronze</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-16.jpg" alt="Kids warming up, bending forward to touch their toes on the mats" loading="lazy" /><figcaption>Kids&rsquo; warm-up — stretching on the mats</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-17.jpg" alt="Kids training in the gym, with the coach watching" loading="lazy" /><figcaption>Kids&rsquo; training, with the coach</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-18.jpg" alt="Inside the gym: a No Pain No Gain wall poster" loading="lazy" /><figcaption>Inside the gym — &ldquo;No Pain No Gain&rdquo; wall</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-2.jpg" alt="Kids training across the full gym floor" loading="lazy" /><figcaption>Kids&rsquo; training across the gym floor</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-19.jpg" alt="Adults lying on the mats, relaxing after training" loading="lazy" /><figcaption>Cooling down — relaxing on the mats</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-3.jpg" alt="Adults sitting cross-legged, meditating on the mats" loading="lazy" /><figcaption>Meditation — sitting together on the mats</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-20.jpg" alt="Woman training with battle ropes in the gym" loading="lazy" /><figcaption>Fat-loss training — battle ropes</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-4.jpg" alt="Our team with medals, certificates and a plaque at the National Sub-Junior, Junior and Senior Arashi MMA Championship 2023-24, at Lovely Professional University" loading="lazy" /><figcaption>Our team — National Arashi MMA Championship 2023–24, Lovely Professional University</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-7.jpg" alt="Our team in team kit at a championship" loading="lazy" /><figcaption>Our team at a championship</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-21.jpg" alt="Arashi MMA Championship certificate held in the gym" loading="lazy" /><figcaption>Arashi MMA Championship certificate</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-22.jpg" alt="Referee raising our fighter's hand after a win on the mat" loading="lazy" /><figcaption>A win on the mat — referee raises our fighter&rsquo;s hand</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-23.jpg" alt="Two girls holding medals at a District MMA Championship in Bathinda" loading="lazy" /><figcaption>Medal winners — District MMA Championship, Bathinda</figcaption></figure>
+      <figure class="gallery-item"><img src="assets/asset-24.jpg" alt="Three medal winners at a District MMA Championship in Bathinda" loading="lazy" /><figcaption>Medal winners — District MMA Championship, Bathinda</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- WHO IT IS FOR -->
-<section id="for-you" class="section">
+<section id="for-you" class="section section-light">
   <div class="wrap">
     <h2>Who it&rsquo;s for</h2>
     <div class="cards four">
@@ -673,7 +740,7 @@
 </section>
 
 <!-- FEES -->
-<section id="fees" class="section section-tint">
+<section id="fees" class="section section-light">
   <div class="wrap">
     <h2>Fees — simple, no hidden charges</h2>
     <p>Tap a plan to pay by UPI — or tap the free class to book it.</p>
@@ -742,38 +809,6 @@
       <article class="card"><p>&ldquo;I highly recommend PRS-13 Fight and Fitness Club! The trainers are excellent &mdash; knowledgeable, supportive, and dedicated to helping you reach your fitness goals. They provide personalized attention and create effective workout plans. Joining this club has been a game-changer for me!&rdquo;</p><p><strong>&mdash; JustDial review, 5 stars</strong></p></article>
       <article class="card"><p>&ldquo;PRS-13 Fight and Fitness Club offers great value for money with their well-priced membership fees. The trainers are very knowledgeable and supportive. I highly recommend this place!&rdquo;</p><p><strong>&mdash; JustDial review, 5 stars</strong></p></article>
       <article class="card"><p>&ldquo;The PRS-13 Fight and Fitness Club is very clean and well-maintained. The facilities are spotless, and the equipment is regularly sanitized.&rdquo;</p><p><strong>&mdash; JustDial review, 5 stars</strong></p></article>
-    </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section id="gallery" class="section">
-  <div class="wrap">
-    <h2>Inside the gym</h2>
-    <p class="section-intro">Real photos from our gym — no stock photos.</p>
-    <div class="cards photo-grid">
-      <figure class="gallery-item"><img src="assets/asset-9.jpg" alt="Kids' batch stretching and doing yoga on the mats, with the coach watching" loading="lazy" /><figcaption>Kids&rsquo; batch — stretching and yoga on the mats</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-10.jpg" alt="Student holding a gold medal and certificate at the National Sub-Junior, Junior and Senior Arashi MMA Championship 2023-24" loading="lazy" /><figcaption>Gold medal and certificate — National Arashi MMA Championship 2023–24</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-11.jpg" alt="Student doing a dumbbell bench press in the gym" loading="lazy" /><figcaption>Strength training — dumbbell bench press</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-12.jpg" alt="Student practising a high kick in the gym" loading="lazy" /><figcaption>Kick training</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-13.jpg" alt="Student kicking a pad held by a coach" loading="lazy" /><figcaption>Kick training with pads</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-5.jpg" alt="Girls in red and black team kit with medals at a PRO MMA event" loading="lazy" /><figcaption>Medal winners at a PRO MMA event, jointly organised by PRS-13</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-14.jpg" alt="Young student holding a medal and certificate at the 1st Open National Sub-Junior PRO MMA Championship" loading="lazy" /><figcaption>Young medal winner — 1st Open National Sub-Junior PRO MMA Championship</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-6.jpg" alt="Two fighters competing on the mat at a championship, with officials watching" loading="lazy" /><figcaption>Competition bout — on the mat, officials watching</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-15.jpg" alt="PRO MMA gold, silver and bronze medals on lanyards" loading="lazy" /><figcaption>PRO MMA medals — gold, silver and bronze</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-16.jpg" alt="Kids warming up, bending forward to touch their toes on the mats" loading="lazy" /><figcaption>Kids&rsquo; warm-up — stretching on the mats</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-17.jpg" alt="Kids training in the gym, with the coach watching" loading="lazy" /><figcaption>Kids&rsquo; training, with the coach</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-18.jpg" alt="Inside the gym: a No Pain No Gain wall poster" loading="lazy" /><figcaption>Inside the gym — &ldquo;No Pain No Gain&rdquo; wall</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-2.jpg" alt="Kids training across the full gym floor" loading="lazy" /><figcaption>Kids&rsquo; training across the gym floor</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-19.jpg" alt="Adults lying on the mats, relaxing after training" loading="lazy" /><figcaption>Cooling down — relaxing on the mats</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-3.jpg" alt="Adults sitting cross-legged, meditating on the mats" loading="lazy" /><figcaption>Meditation — sitting together on the mats</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-20.jpg" alt="Woman training with battle ropes in the gym" loading="lazy" /><figcaption>Fat-loss training — battle ropes</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-4.jpg" alt="Our team with medals, certificates and a plaque at the National Sub-Junior, Junior and Senior Arashi MMA Championship 2023-24, at Lovely Professional University" loading="lazy" /><figcaption>Our team — National Arashi MMA Championship 2023–24, Lovely Professional University</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-7.jpg" alt="Our team in team kit at a championship" loading="lazy" /><figcaption>Our team at a championship</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-21.jpg" alt="Arashi MMA Championship certificate held in the gym" loading="lazy" /><figcaption>Arashi MMA Championship certificate</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-22.jpg" alt="Referee raising our fighter's hand after a win on the mat" loading="lazy" /><figcaption>A win on the mat — referee raises our fighter&rsquo;s hand</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-23.jpg" alt="Two girls holding medals at a District MMA Championship in Bathinda" loading="lazy" /><figcaption>Medal winners — District MMA Championship, Bathinda</figcaption></figure>
-      <figure class="gallery-item"><img src="assets/asset-24.jpg" alt="Three medal winners at a District MMA Championship in Bathinda" loading="lazy" /><figcaption>Medal winners — District MMA Championship, Bathinda</figcaption></figure>
     </div>
   </div>
 </section>
